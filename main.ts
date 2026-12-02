@@ -88,6 +88,8 @@ Deno.serve({ port: Number(Deno.env.get("PORT") ?? 7860) }, (req: Request) => {
     try { conn.setNoDelay(true); } catch (_) { /* ignore */ }
     writer = conn.writable.getWriter();
     ready = true;
+    // vless 响应头：version=0, addonLength=0
+    if (socket.readyState === WebSocket.OPEN) socket.send(new Uint8Array([0, 0]));
     if (t.head.length) await writer.write(t.head);
 
     const readLoop = async () => {
